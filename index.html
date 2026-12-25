@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодний подбор грунта для растения</title>
+  <meta name="description" content="Подберите грунт для вашего растения. Выберите, соберите состав, оставьте заявку.">
+  <script type="module" crossorigin src="/grunt/assets/main-BAO-138j.js"></script>
+  <link rel="stylesheet" crossorigin href="/grunt/assets/main-W3gV3h4T.css">
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__logo">Грунт</span>
+      <span class="topbar__date">Декабрь 2026</span>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" data-testid="hero">
+      <div class="hero__inner">
+        <p class="hero__kicker">Почвоведение · Агроэкология · Выпуск №12</p>
+        <h1 class="hero__title">
+          Новогодний<br>
+          <em>подбор грунта</em><br>
+          для растения
+        </h1>
+        <div class="hero__meta">
+          <p class="hero__lead">Выберите растение — получите состав грунта и&nbsp;оставьте заявку. Без&nbsp;воды, только&nbsp;то, что&nbsp;работает.</p>
+          <button class="cta" data-testid="start-pick" onclick="scrollToSection('pick')">
+            Начать подбор
+            <span class="cta__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero__aside" aria-hidden="true">
+        <span class="hero__snow">❄</span>
+        <span class="hero__snow hero__snow--delayed">❄</span>
+        <span class="hero__snow hero__snow--slow">❄</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Почему это важно — редакционный блок -->
+    <section class="why">
+      <div class="why__inner">
+        <div class="why__header">
+          <span class="section-num">01</span>
+          <h2 class="section-heading">Почему это важно</h2>
+        </div>
+
+        <div class="why__body">
+          <div class="why__text">
+            <p class="drop-cap">Грунт — это не «просто земля из&nbsp;магазина». Это&nbsp;живая система, в&nbsp;которой каждый процент компонента меняет то, как растение пьёт, дышит и&nbsp;растёт. Торф держит влагу, перлит даёт воздух, перегной кормит. Убрать одно — и&nbsp;всё разваливается.</p>
+            <p>Три факта, которые стоит держать в&nbsp;голове, прежде чем&nbsp;что-то сажать:</p>
+          </div>
+
+          <aside class="why__margin-note">
+            <p>В&nbsp;одном грамме здоровой почвы — до&nbsp;<strong>миллиарда</strong> бактерий. Это больше, чем людей на&nbsp;Земле.</p>
+          </aside>
+        </div>
+
+        <div class="why__facts">
+          <div class="fact">
+            <span class="fact__num">i.</span>
+            <h3>Плодородие — это баланс</h3>
+            <p>Почва содержит более 25% всех видов на&nbsp;планете. Но&nbsp;плодородие — не&nbsp;в&nbsp;количестве, а&nbsp;в&nbsp;соотношении органики, минералов и&nbsp;воздуха.</p>
+          </div>
+          <div class="fact">
+            <span class="fact__num">ii.</span>
+            <h3>Корням нужен воздух</h3>
+            <p>Перлит и&nbsp;песок не&nbsp;«для красоты». Они создают карманы воздуха, без&nbsp;которых корни задыхаются и&nbsp;гниют — даже при&nbsp;умеренном поливе.</p>
+          </div>
+          <div class="fact">
+            <span class="fact__num">iii.</span>
+            <h3>Каждому растению — своё</h3>
+            <p>Орхидее нужна кора, суккуленту — песок, рассаде — лёгкий торф. Универсального грунта не&nbsp;существует. Есть&nbsp;правильный&nbsp;для&nbsp;конкретного.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider divider--short">
+
+    <!-- Мини-подбор -->
+    <section class="pick" id="pick">
+      <div class="pick__inner">
+        <div class="pick__header">
+          <span class="section-num">02</span>
+          <h2 class="section-heading">Мини-подбор</h2>
+          <p class="section-sub">Четыре вопроса — и&nbsp;вы&nbsp;знаете, что&nbsp;нужно вашему растению.</p>
+        </div>
+
+        <div class="pick__flow">
+          <!-- Шаг 1 -->
+          <div class="pick__step" id="pick-step-1">
+            <label class="pick__label">Что&nbsp;сажаем?</label>
+            <div class="pick__options" role="radiogroup" aria-label="Выбор растения" data-testid="plant-select">
+              <button class="pick__chip" data-plant="fir" role="radio" aria-checked="false" tabindex="0">Ёлка / Туя</button>
+              <button class="pick__chip" data-plant="microgreens" role="radio" aria-checked="false" tabindex="0">Микрозелень</button>
+              <button class="pick__chip" data-plant="orchid" role="radio" aria-checked="false" tabindex="0">Орхидея</button>
+              <button class="pick__chip" data-plant="succulent" role="radio" aria-checked="false" tabindex="0">Суккулент</button>
+              <button class="pick__chip" data-plant="seedling" role="radio" aria-checked="false" tabindex="0">Рассада</button>
+              <button class="pick__chip" data-plant="houseplant" role="radio" aria-checked="false" tabindex="0">Комнатное</button>
+            </div>
+          </div>
+
+          <!-- Шаг 2 -->
+          <div class="pick__step pick__step--hidden" id="pick-step-2">
+            <label class="pick__label">Где растёт?</label>
+            <div class="pick__options" role="radiogroup" aria-label="Место выращивания">
+              <button class="pick__chip" data-answer="location" data-value="indoor" role="radio" aria-checked="false" tabindex="0">В&nbsp;помещении</button>
+              <button class="pick__chip" data-answer="location" data-value="outdoor" role="radio" aria-checked="false" tabindex="0">На&nbsp;улице</button>
+            </div>
+          </div>
+
+          <!-- Шаг 3 -->
+          <div class="pick__step pick__step--hidden" id="pick-step-3">
+            <label class="pick__label">Сколько света?</label>
+            <div class="pick__options" role="radiogroup" aria-label="Освещение">
+              <button class="pick__chip" data-answer="light" data-value="bright" role="radio" aria-checked="false" tabindex="0">Яркое</button>
+              <button class="pick__chip" data-answer="light" data-value="medium" role="radio" aria-checked="false" tabindex="0">Умеренное</button>
+              <button class="pick__chip" data-answer="light" data-value="low" role="radio" aria-checked="false" tabindex="0">Тень</button>
+            </div>
+          </div>
+
+          <!-- Шаг 4 -->
+          <div class="pick__step pick__step--hidden" id="pick-step-4">
+            <label class="pick__label">Как часто поливаете?</label>
+            <div class="pick__options" role="radiogroup" aria-label="Полив">
+              <button class="pick__chip" data-answer="watering" data-value="frequent" role="radio" aria-checked="false" tabindex="0">Часто</button>
+              <button class="pick__chip" data-answer="watering" data-value="moderate" role="radio" aria-checked="false" tabindex="0">Умеренно</button>
+              <button class="pick__chip" data-answer="watering" data-value="rare" role="radio" aria-checked="false" tabindex="0">Редко</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Результат -->
+        <div class="pick__result pick__result--hidden" id="pick-result" data-testid="pick-result" aria-live="polite">
+          <hr class="divider">
+          <div class="pick__result-inner">
+            <p class="pick__result-label">Рекомендация</p>
+            <div class="pick__composition" id="pick-composition"></div>
+            <div class="pick__actions">
+              <button class="cta cta--small" onclick="fillFormFromPick()">Подставить в&nbsp;заявку</button>
+              <button class="text-btn" onclick="resetPick()">Начать заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider divider--short">
+
+    <!-- Собери грунт -->
+    <section class="mixer">
+      <div class="mixer__inner">
+        <div class="mixer__header">
+          <span class="section-num">03</span>
+          <h2 class="section-heading">Собери грунт в&nbsp;горшок</h2>
+          <p class="section-sub">Жмите на&nbsp;компонент — добавится 10%. Больше 100% не&nbsp;нальёшь.</p>
+        </div>
+
+        <div class="mixer__layout" data-testid="soil-game">
+          <div class="mixer__ingredients">
+            <h3 class="mixer__sub">Компоненты</h3>
+            <div class="mixer__buttons">
+              <button class="mix-btn" data-component="peat" aria-label="Добавить торф">
+                <span class="mix-btn__dot" style="background:#5c3d2e"></span>
+                <span>Торф</span>
+              </button>
+              <button class="mix-btn" data-component="sand" aria-label="Добавить песок">
+                <span class="mix-btn__dot" style="background:#d4c5a0"></span>
+                <span>Песок</span>
+              </button>
+              <button class="mix-btn" data-component="humus" aria-label="Добавить перегной">
+                <span class="mix-btn__dot" style="background:#3e2723"></span>
+                <span>Перегной</span>
+              </button>
+              <button class="mix-btn" data-component="perlite" aria-label="Добавить перлит">
+                <span class="mix-btn__dot" style="background:#c8c8c8"></span>
+                <span>Перлит</span>
+              </button>
+              <button class="mix-btn" data-component="clay" aria-label="Добавить глину">
+                <span class="mix-btn__dot" style="background:#a0522d"></span>
+                <span>Глина</span>
+              </button>
+              <button class="mix-btn" data-component="bark" aria-label="Добавить кору">
+                <span class="mix-btn__dot" style="background:#6d4c41"></span>
+                <span>Кора</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mixer__pot-col">
+            <h3 class="mixer__sub">Горшок</h3>
+            <div class="pot-scene">
+              <div class="pot" data-testid="soil-pot" aria-label="Горшок с грунтом">
+                <div class="pot__rim"></div>
+                <div class="pot__body">
+                  <div class="pot__fill" id="pot-fill"></div>
+                  <div class="pot__layers" id="pot-layers"></div>
+                </div>
+              </div>
+              <p class="pot__pct" id="pot-percent" aria-live="polite">0%</p>
+            </div>
+          </div>
+
+          <div class="mixer__recipe">
+            <h3 class="mixer__sub">Текущий состав</h3>
+            <table class="recipe-table" aria-live="polite">
+              <tbody id="soil-list">
+                <tr class="recipe-table__empty">
+                  <td colspan="2">Пока пусто</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mixer__actions">
+          <button class="cta cta--small" id="soil-check-btn" data-testid="soil-check" onclick="checkSoilComposition()">Проверить состав</button>
+          <button class="text-btn" onclick="resetSoilGame()">Сбросить</button>
+        </div>
+
+        <div class="mixer__verdict mixer__verdict--hidden" id="soil-result" data-testid="soil-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Форма -->
+    <section class="request" id="form-section">
+      <div class="request__inner">
+        <div class="request__header">
+          <span class="section-num">04</span>
+          <h2 class="section-heading">Оставить заявку</h2>
+          <p class="section-sub">Заполните имя и&nbsp;контакт — остальное подставится из&nbsp;подбора. Если&nbsp;подбора не&nbsp;было, ничего страшного.</p>
+        </div>
+
+        <form class="form" id="request-form" data-testid="request-form" novalidate>
+          <div class="form__row">
+            <div class="form__field" data-testid="field-name">
+              <label for="field-name-input">Имя</label>
+              <input type="text" id="field-name-input" name="name" required minlength="2" placeholder="Как вас зовут" autocomplete="name">
+              <span class="form__error" id="error-name" role="alert"></span>
+            </div>
+            <div class="form__field" data-testid="field-contact">
+              <label for="field-contact-input">Телефон или email</label>
+              <input type="text" id="field-contact-input" name="contact" required placeholder="+7 … или name@mail.ru" autocomplete="off">
+              <span class="form__error" id="error-contact" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form__row form__row--readonly">
+            <div class="form__field" data-testid="field-plant">
+              <label for="field-plant-input">Растение</label>
+              <input type="text" id="field-plant-input" name="plant" readonly placeholder="—">
+            </div>
+            <div class="form__field" data-testid="field-mix">
+              <label for="field-mix-input">Рекомендуемый состав</label>
+              <textarea id="field-mix-input" name="mix" readonly rows="2" placeholder="—"></textarea>
+            </div>
+          </div>
+
+          <div class="form__consent" data-testid="field-consent">
+            <label class="check">
+              <input type="checkbox" id="field-consent-input" name="consent" required>
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Согласен на&nbsp;обработку персональных данных</span>
+            </label>
+            <span class="form__error" id="error-consent" role="alert"></span>
+          </div>
+
+          <button type="submit" class="cta" data-testid="submit-request">
+            Отправить заявку
+            <span class="cta__arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Подтверждение -->
+    <section class="done done--hidden" id="success-section" data-testid="request-success" aria-live="polite">
+      <div class="done__inner">
+        <p class="done__mark">✓</p>
+        <h2>Заявка сохранена</h2>
+        <p>Мы&nbsp;посмотрим, что&nbsp;вы&nbsp;выбрали, и&nbsp;свяжемся с&nbsp;рекомендациями. А&nbsp;пока&nbsp;— загляните в&nbsp;каталог.</p>
+        <a href="catalog.html" class="cta" data-testid="go-catalog">
+          Перейти в&nbsp;каталог грунтов
+          <span class="cta__arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon__inner">
+      <span>ГрунтПодбор · 2026</span>
+      <span>Сделано с&nbsp;уважением к&nbsp;почве</span>
+    </div>
+  </footer>
+
+</body>
+</html>
