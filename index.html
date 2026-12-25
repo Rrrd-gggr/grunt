@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодний подбор грунта для растения</title>
+  <meta name="description" content="Подберите идеальный грунт для вашего растения. Выберите растение, соберите состав грунта и оставьте заявку.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <span class="logo">🌱 ГрунтПодбор</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" data-testid="hero" id="hero">
+      <div class="hero__decor" aria-hidden="true">
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❄</span>
+      </div>
+      <div class="container hero__content">
+        <h1 class="hero__title">Новогодний подбор грунта для растения</h1>
+        <p class="hero__subtitle">Выберите растение — получите состав грунта и оставьте заявку</p>
+        <button class="btn btn--primary btn--lg" data-testid="start-pick" onclick="scrollToSection('pick-section')">
+          Начать подбор
+        </button>
+      </div>
+    </section>
+
+    <!-- Почему это важно -->
+    <section class="facts" aria-label="Почему правильный грунт важен">
+      <div class="container">
+        <h2 class="section-title">Почему это важно</h2>
+        <div class="facts__grid">
+          <div class="facts__card">
+            <div class="facts__icon" aria-hidden="true">🌍</div>
+            <h3>Плодородие почвы</h3>
+            <p>Здоровая почва содержит более 25% всех видов на Земле. Правильный состав — основа жизни растений.</p>
+          </div>
+          <div class="facts__card">
+            <div class="facts__icon" aria-hidden="true">🌾</div>
+            <h3>Урожай и рост</h3>
+            <p>Растения на правильно подобранном грунте растут на 40% быстрее и дают более качественный урожай.</p>
+          </div>
+          <div class="facts__card">
+            <div class="facts__icon" aria-hidden="true">💧</div>
+            <h3>Баланс влаги</h3>
+            <p>Грамотная смесь компонентов удерживает влагу и обеспечивает дренаж — корни не гниют и не пересыхают.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мини-подбор -->
+    <section class="pick" id="pick-section" aria-label="Мини-подбор грунта">
+      <div class="container">
+        <h2 class="section-title">Мини-подбор грунта</h2>
+
+        <div class="pick__step" id="pick-step-1">
+          <h3 class="pick__question">Выберите ваше растение:</h3>
+          <div class="pick__options" role="radiogroup" aria-label="Выбор растения" data-testid="plant-select">
+            <button class="pick__option" data-plant="fir" role="radio" aria-checked="false" tabindex="0">🎄 Ёлка / Туя</button>
+            <button class="pick__option" data-plant="microgreens" role="radio" aria-checked="false" tabindex="0">🌿 Микрозелень</button>
+            <button class="pick__option" data-plant="orchid" role="radio" aria-checked="false" tabindex="0">🌸 Орхидея</button>
+            <button class="pick__option" data-plant="succulent" role="radio" aria-checked="false" tabindex="0">🌵 Суккулент</button>
+            <button class="pick__option" data-plant="seedling" role="radio" aria-checked="false" tabindex="0">🌱 Рассада</button>
+            <button class="pick__option" data-plant="houseplant" role="radio" aria-checked="false" tabindex="0">🪴 Комнатное растение</button>
+          </div>
+        </div>
+
+        <div class="pick__step pick__step--hidden" id="pick-step-2">
+          <h3 class="pick__question">Где растёт ваше растение?</h3>
+          <div class="pick__options" role="radiogroup" aria-label="Место выращивания">
+            <button class="pick__option" data-answer="location" data-value="indoor" role="radio" aria-checked="false" tabindex="0">🏠 В помещении</button>
+            <button class="pick__option" data-answer="location" data-value="outdoor" role="radio" aria-checked="false" tabindex="0">🌳 На улице</button>
+          </div>
+        </div>
+
+        <div class="pick__step pick__step--hidden" id="pick-step-3">
+          <h3 class="pick__question">Какое освещение?</h3>
+          <div class="pick__options" role="radiogroup" aria-label="Освещение">
+            <button class="pick__option" data-answer="light" data-value="bright" role="radio" aria-checked="false" tabindex="0">☀️ Яркое</button>
+            <button class="pick__option" data-answer="light" data-value="medium" role="radio" aria-checked="false" tabindex="0">🌤️ Умеренное</button>
+            <button class="pick__option" data-answer="light" data-value="low" role="radio" aria-checked="false" tabindex="0">🌥️ Тень</button>
+          </div>
+        </div>
+
+        <div class="pick__step pick__step--hidden" id="pick-step-4">
+          <h3 class="pick__question">Как поливаете?</h3>
+          <div class="pick__options" role="radiogroup" aria-label="Полив">
+            <button class="pick__option" data-answer="watering" data-value="frequent" role="radio" aria-checked="false" tabindex="0">💧 Часто</button>
+            <button class="pick__option" data-answer="watering" data-value="moderate" role="radio" aria-checked="false" tabindex="0">💦 Умеренно</button>
+            <button class="pick__option" data-answer="watering" data-value="rare" role="radio" aria-checked="false" tabindex="0">🏜️ Редко</button>
+          </div>
+        </div>
+
+        <div class="pick__result pick__result--hidden" id="pick-result" data-testid="pick-result" aria-live="polite">
+          <h3>Рекомендуемый состав грунта:</h3>
+          <div class="pick__composition" id="pick-composition"></div>
+          <div class="pick__actions">
+            <button class="btn btn--primary" onclick="fillFormFromPick()">Подставить в заявку</button>
+            <button class="btn btn--outline" onclick="resetPick()">Начать заново</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактив «Собери грунт» -->
+    <section class="soil-game" aria-label="Собери грунт в горшок">
+      <div class="container">
+        <h2 class="section-title">Собери грунт в горшок</h2>
+        <p class="soil-game__desc">Нажимайте на компоненты, чтобы добавить их в горшок. Каждый клик — 10% объёма.</p>
+
+        <div class="soil-game__layout" data-testid="soil-game">
+          <div class="soil-game__components">
+            <h3>Компоненты:</h3>
+            <div class="soil-game__buttons">
+              <button class="soil-btn" data-component="peat" aria-label="Добавить торф">
+                <span class="soil-btn__color" style="background:#5c3d2e"></span> Торф
+              </button>
+              <button class="soil-btn" data-component="sand" aria-label="Добавить песок">
+                <span class="soil-btn__color" style="background:#e8d5a3"></span> Песок
+              </button>
+              <button class="soil-btn" data-component="humus" aria-label="Добавить перегной">
+                <span class="soil-btn__color" style="background:#3e2723"></span> Перегной
+              </button>
+              <button class="soil-btn" data-component="perlite" aria-label="Добавить перлит">
+                <span class="soil-btn__color" style="background:#e0e0e0"></span> Перлит
+              </button>
+              <button class="soil-btn" data-component="clay" aria-label="Добавить глину">
+                <span class="soil-btn__color" style="background:#a0522d"></span> Глина
+              </button>
+              <button class="soil-btn" data-component="bark" aria-label="Добавить кору">
+                <span class="soil-btn__color" style="background:#6d4c41"></span> Кора
+              </button>
+            </div>
+          </div>
+
+          <div class="soil-game__pot-area">
+            <h3>Горшок:</h3>
+            <div class="pot-wrapper">
+              <div class="pot" data-testid="soil-pot" aria-label="Горшок с грунтом">
+                <div class="pot__fill" id="pot-fill"></div>
+                <div class="pot__layers" id="pot-layers"></div>
+              </div>
+              <div class="pot__percent" id="pot-percent" aria-live="polite">0%</div>
+            </div>
+            <div class="soil-game__current" id="soil-current">
+              <p>Текущий состав:</p>
+              <ul id="soil-list" aria-live="polite">
+                <li class="soil-empty">Пока пусто — добавьте компоненты</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="soil-game__actions">
+          <button class="btn btn--primary" id="soil-check-btn" data-testid="soil-check" onclick="checkSoilComposition()">
+            Проверить состав
+          </button>
+          <button class="btn btn--outline" onclick="resetSoilGame()">Сбросить</button>
+        </div>
+
+        <div class="soil-game__result soil-game__result--hidden" id="soil-result" data-testid="soil-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section class="form-section" id="form-section" aria-label="Заявка на подбор грунта">
+      <div class="container">
+        <h2 class="section-title">Оставить заявку на подбор грунта</h2>
+
+        <form class="request-form" id="request-form" data-testid="request-form" novalidate>
+          <div class="form-group">
+            <label for="field-name">Ваше имя *</label>
+            <input type="text" id="field-name" name="name" data-testid="field-name" required minlength="2" placeholder="Введите имя" autocomplete="name">
+            <span class="form-error" id="error-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="field-contact">Телефон или Email *</label>
+            <input type="text" id="field-contact" name="contact" data-testid="field-contact" required placeholder="+7 (999) 123-45-67 или email@mail.ru" autocomplete="off">
+            <span class="form-error" id="error-contact" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="field-plant">Растение</label>
+            <input type="text" id="field-plant" name="plant" data-testid="field-plant" readonly placeholder="Выберите растение в подборе выше" tabindex="-1">
+          </div>
+
+          <div class="form-group">
+            <label for="field-mix">Рекомендуемый состав</label>
+            <textarea id="field-mix" name="mix" data-testid="field-mix" readonly rows="3" placeholder="Автоматически подставится из подбора" tabindex="-1"></textarea>
+          </div>
+
+          <div class="form-group form-group--checkbox">
+            <label class="checkbox-label">
+              <input type="checkbox" id="field-consent" name="consent" data-testid="field-consent" required>
+              <span class="checkbox-custom" aria-hidden="true"></span>
+              <span>Я согласен на обработку персональных данных</span>
+            </label>
+            <span class="form-error" id="error-consent" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg" data-testid="submit-request">
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Подтверждение -->
+    <section class="success-section success-section--hidden" id="success-section" data-testid="request-success" aria-live="polite">
+      <div class="container">
+        <div class="success-card">
+          <div class="success-card__icon" aria-hidden="true">✅</div>
+          <h2>Заявка сохранена!</h2>
+          <p>Мы подберём для вас оптимальный состав грунта и свяжемся в ближайшее время.</p>
+          <a href="catalog.html" class="btn btn--primary btn--lg" data-testid="go-catalog">
+            Перейти в каталог грунтов
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 ГрунтПодбор — Новогодний подбор грунта для растения</p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
