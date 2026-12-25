@@ -4,258 +4,322 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог грунтов — ГрунтПодбор</title>
-  <meta name="description" content="Каталог грунтов для различных растений. Выберите подходящий состав.">
+  <meta name="description" content="Каталог грунтовых смесей для растений.">
   <style>
     :root {
-      --green-dark: #2d5016;
-      --green: #4a7c28;
-      --green-light: #6ba33e;
-      --red: #c41e3a;
-      --gold: #d4a017;
-      --cream: #faf8f0;
-      --white: #ffffff;
-      --text: #2c2c2c;
-      --text-light: #5a5a5a;
-      --shadow: 0 4px 20px rgba(0,0,0,0.08);
-      --radius: 12px;
+      --bg: #f4efe6;
+      --bg-alt: #ebe5d9;
+      --text: #1c1c1c;
+      --text-mid: #4a4540;
+      --text-light: #8b7355;
+      --accent: #2d5a27;
+      --rule: #c9bfae;
+      --rule-light: #ddd5c7;
+      --white: #faf8f3;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'SF Mono', 'Fira Code', monospace;
+      --max-w: 1080px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--cream);
+      font-family: var(--sans);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+
+    ::selection { background: var(--accent); color: var(--white); }
 
     .container {
-      max-width: 1100px;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    .header {
-      background: var(--green-dark);
-      padding: 16px 0;
+    /* Topbar */
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0;
     }
 
-    .header .container {
+    .topbar .container {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
     }
 
-    .logo {
-      color: var(--white);
-      font-size: 1.2rem;
+    .topbar__logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
       font-weight: 700;
+    }
+
+    .topbar__back {
+      font-size: 0.88rem;
+      color: var(--text-light);
       text-decoration: none;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 1px;
+      transition: color 0.15s;
     }
 
-    .back-link {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
+    .topbar__back:hover {
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
-    .back-link:hover,
-    .back-link:focus {
-      color: var(--white);
-      outline: 2px solid var(--gold);
-      outline-offset: 4px;
-      border-radius: 4px;
+    .topbar__back:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
-    .catalog-hero {
-      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
-      padding: 60px 0;
-      text-align: center;
-      color: var(--white);
+    /* Hero */
+    .page-hero {
+      padding: clamp(48px, 10vw, 100px) 0 clamp(32px, 6vw, 60px);
     }
 
-    .catalog-hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    .page-hero__kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 520px;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Catalog grid */
+    .catalog {
+      padding: clamp(40px, 6vw, 64px) 0;
+    }
+
+    .catalog__intro {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0;
+    }
+
+    .catalog-item {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--rule-light);
+      border-right: 1px solid var(--rule-light);
+      transition: background 0.15s;
+    }
+
+    .catalog-item:hover {
+      background: var(--bg-alt);
+    }
+
+    .catalog-item__num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .catalog-item h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .catalog-item p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.55;
       margin-bottom: 12px;
     }
 
-    .catalog-hero p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-
-    .catalog-grid {
-      padding: 50px 0;
-    }
-
-    .catalog-grid h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 40px;
-      color: var(--green-dark);
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .product-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 28px;
-      text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-    }
-
-    .product-card__icon {
-      font-size: 3rem;
-      margin-bottom: 16px;
-    }
-
-    .product-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      color: var(--green-dark);
-    }
-
-    .product-card p {
-      color: var(--text-light);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .product-card__badge {
+    .catalog-item__tag {
       display: inline-block;
-      background: var(--gold);
-      color: var(--white);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--text-light);
+      letter-spacing: 0.03em;
     }
 
+    /* Note */
     .catalog-note {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--white);
-      border-radius: var(--radius);
-      margin: 0 20px 50px;
-      max-width: 1100px;
-      margin-left: auto;
-      margin-right: auto;
-      box-shadow: var(--shadow);
+      padding: clamp(32px, 5vw, 56px) 0;
+    }
+
+    .catalog-note__inner {
+      max-width: 520px;
+      border-left: 2px solid var(--accent);
+      padding-left: 20px;
     }
 
     .catalog-note p {
-      color: var(--text-light);
-      font-size: 1.05rem;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 12px;
     }
 
     .catalog-note a {
-      color: var(--green);
-      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .footer {
-      background: var(--green-dark);
-      color: var(--white);
-      text-align: center;
+    /* Footer */
+    .colophon {
+      border-top: 1px solid var(--rule);
       padding: 20px 0;
-      font-size: 0.9rem;
-      opacity: 0.9;
+    }
+
+    .colophon .container {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-light);
     }
 
     @media (max-width: 600px) {
-      .catalog-hero {
-        padding: 40px 0;
-      }
-      .products {
+      .catalog__grid {
         grid-template-columns: 1fr;
       }
+      .catalog-item {
+        border-right: none;
+      }
+      .colophon .container {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="header">
+  <nav class="topbar">
     <div class="container">
-      <span class="logo">🌱 ГрунтПодбор</span>
-      <a href="index.html" class="back-link" aria-label="Вернуться на главную">← Вернуться к подбору</a>
+      <span class="topbar__logo">Грунт</span>
+      <a href="index.html" class="topbar__back" aria-label="Вернуться к подбору">← К подбору</a>
     </div>
-  </header>
+  </nav>
 
-  <section class="catalog-hero">
-    <div class="container">
-      <h1>🎄 Каталог грунтов</h1>
-      <p>Готовые смеси для любых растений — от рассады до орхидей</p>
-    </div>
-  </section>
-
-  <section class="catalog-grid">
-    <div class="container">
-      <h2>Наши грунтовые смеси</h2>
-      <div class="products">
-        <article class="product-card">
-          <div class="product-card__icon" aria-hidden="true">🌿</div>
-          <h3>Грунт для микрозелени</h3>
-          <p>Торф 40%, перегной 30%, перлит 30%. Лёгкий и питательный.</p>
-          <span class="product-card__badge">Хит сезона</span>
-        </article>
-        <article class="product-card">
-          <div class="product-card__icon" aria-hidden="true">🎄</div>
-          <h3>Грунт для хвойных</h3>
-          <p>Торф 40%, песок 30%, перегной 20%, перлит 10%. Кислая среда.</p>
-          <span class="product-card__badge">Новинка</span>
-        </article>
-        <article class="product-card">
-          <div class="product-card__icon" aria-hidden="true">🌸</div>
-          <h3>Грунт для орхидей</h3>
-          <p>Кора 70%, торф 20%, перлит 10%. Максимальная аэрация.</p>
-          <span class="product-card__badge">Популярный</span>
-        </article>
-        <article class="product-card">
-          <div class="product-card__icon" aria-hidden="true">🌵</div>
-          <h3>Грунт для суккулентов</h3>
-          <p>Песок 50%, перлит 30%, глина 20%. Отличный дренаж.</p>
-          <span class="product-card__badge">Для пустынных</span>
-        </article>
-        <article class="product-card">
-          <div class="product-card__icon" aria-hidden="true">🌱</div>
-          <h3>Грунт для рассады</h3>
-          <p>Торф 50%, перегной 30%, перлит 20%. Идеален для всходов.</p>
-          <span class="product-card__badge">Весенний хит</span>
-        </article>
-        <article class="product-card">
-          <div class="product-card__icon" aria-hidden="true">🪴</div>
-          <h3>Универсальный грунт</h3>
-          <p>Торф 40%, перегной 30%, песок 20%, перлит 10%. Для комнатных.</p>
-          <span class="product-card__badge">Универсальный</span>
-        </article>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-hero__kicker">Каталог · Грунтовые смеси</p>
+        <h1>Грунты для<br><em>каждого растения</em></h1>
+        <p>Шесть проверенных составов — от&nbsp;лёгкого торфа для&nbsp;рассады до&nbsp;коры для&nbsp;орхидей. Каждый собран так, чтобы корни дышали и&nbsp;пили в&nbsp;своём ритме.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="catalog-note">
-    <p>Это заглушка каталога. Полная версия каталога с фильтрами, ценами и заказом будет доступна позже.</p>
-    <p style="margin-top:12px"><a href="index.html">← Вернуться к подбору грунта</a></p>
-  </div>
+    <hr class="divider">
 
-  <footer class="footer">
+    <section class="catalog">
+      <div class="container">
+        <p class="catalog__intro">06 смесей · Заглушка каталога</p>
+        <div class="catalog__grid">
+          <article class="catalog-item">
+            <span class="catalog-item__num">01</span>
+            <h3>Для микрозелени</h3>
+            <p>Торф 40%, перегной 30%, перлит 30%. Лёгкий, питательный, быстро&nbsp;отдаёт влагу нежным корешкам.</p>
+            <span class="catalog-item__tag">лёгкий</span>
+          </article>
+          <article class="catalog-item">
+            <span class="catalog-item__num">02</span>
+            <h3>Для хвойных</h3>
+            <p>Торф 40%, песок 30%, перегной 20%, перлит 10%. Кислая среда, хороший дренаж — как&nbsp;в&nbsp;лесной подстилке.</p>
+            <span class="catalog-item__tag">кислый</span>
+          </article>
+          <article class="catalog-item">
+            <span class="catalog-item__num">03</span>
+            <h3>Для орхидей</h3>
+            <p>Кора 70%, торф 20%, перлит 10%. Максимальная аэрация — корни эпифитов не&nbsp;терпят&nbsp;застоя.</p>
+            <span class="catalog-item__tag">аэрированный</span>
+          </article>
+          <article class="catalog-item">
+            <span class="catalog-item__num">04</span>
+            <h3>Для суккулентов</h3>
+            <p>Песок 50%, перлит 30%, глина 20%. Вода проходит насквозь — корни не&nbsp;гниют даже при&nbsp;обильном поливе.</p>
+            <span class="catalog-item__tag">дренажный</span>
+          </article>
+          <article class="catalog-item">
+            <span class="catalog-item__num">05</span>
+            <h3>Для рассады</h3>
+            <p>Торф 50%, перегной 30%, перлит 20%. Мягкая структура для&nbsp;первых корней — ничего&nbsp;не&nbsp;давит.</p>
+            <span class="catalog-item__tag">стартовый</span>
+          </article>
+          <article class="catalog-item">
+            <span class="catalog-item__num">06</span>
+            <h3>Универсальный</h3>
+            <p>Торф 40%, перегной 30%, песок 20%, перлит 10%. Для&nbsp;большинства комнатных — золотая&nbsp;середина.</p>
+            <span class="catalog-item__tag">баланс</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="catalog-note">
+      <div class="container">
+        <div class="catalog-note__inner">
+          <p>Это заглушка. Полная версия каталога — с&nbsp;фильтрами, ценами и&nbsp;заказом — появится позже.</p>
+          <p><a href="index.html">← Вернуться к подбору грунта</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
     <div class="container">
-      <p>© 2026 ГрунтПодбор — Каталог грунтов</p>
+      <span>ГрунтПодбор · 2026</span>
+      <span>Каталог грунтов</span>
     </div>
   </footer>
 </body>

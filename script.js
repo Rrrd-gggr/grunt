@@ -55,42 +55,28 @@
     }
   }
 
-  // Сделать глобальной для onclick
   window.scrollToSection = scrollToSection;
 
   // ===== Мини-подбор =====
   function initPick() {
-    // Шаг 1: выбор растения
     const plantButtons = document.querySelectorAll('[data-plant]');
     plantButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        selectPlant(btn);
-      });
+      btn.addEventListener('click', function () { selectPlant(btn); });
       btn.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectPlant(btn);
-        }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPlant(btn); }
       });
     });
 
-    // Шаги 2-4: вопросы
     const answerButtons = document.querySelectorAll('[data-answer]');
     answerButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        handleAnswer(btn);
-      });
+      btn.addEventListener('click', function () { handleAnswer(btn); });
       btn.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleAnswer(btn);
-        }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleAnswer(btn); }
       });
     });
   }
 
   function selectPlant(btn) {
-    // Снять выделение со всех
     document.querySelectorAll('[data-plant]').forEach(function (b) {
       b.setAttribute('aria-checked', 'false');
     });
@@ -99,7 +85,6 @@
     selectedPlant = btn.dataset.plant;
     pickAnswers = { plant: selectedPlant };
 
-    // Показать шаг 2
     showStep('pick-step-2');
   }
 
@@ -107,15 +92,13 @@
     var step = btn.closest('.pick__step');
     var stepId = step.id;
 
-    // Снять выделение
-    step.querySelectorAll('.pick__option').forEach(function (b) {
+    step.querySelectorAll('.pick__chip').forEach(function (b) {
       b.setAttribute('aria-checked', 'false');
     });
     btn.setAttribute('aria-checked', 'true');
 
     pickAnswers[btn.dataset.answer] = btn.dataset.value;
 
-    // Переход к следующему шагу
     if (stepId === 'pick-step-2') {
       showStep('pick-step-3');
     } else if (stepId === 'pick-step-3') {
@@ -129,7 +112,6 @@
     var step = document.getElementById(stepId);
     if (step) {
       step.classList.remove('pick__step--hidden');
-      // Прокрутка к шагу
       setTimeout(function () {
         step.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 100);
@@ -143,10 +125,8 @@
     var resultEl = document.getElementById('pick-result');
     var compositionEl = document.getElementById('pick-composition');
 
-    // Очистить
     compositionEl.innerHTML = '';
 
-    // Показать состав
     var target = plant.target;
     Object.keys(target).forEach(function (key) {
       var item = document.createElement('span');
@@ -166,18 +146,16 @@
     selectedPlant = null;
     pickAnswers = {};
 
-    // Скрыть все шаги кроме первого
     document.getElementById('pick-step-2').classList.add('pick__step--hidden');
     document.getElementById('pick-step-3').classList.add('pick__step--hidden');
     document.getElementById('pick-step-4').classList.add('pick__step--hidden');
     document.getElementById('pick-result').classList.add('pick__result--hidden');
 
-    // Снять выделение
-    document.querySelectorAll('.pick__option').forEach(function (b) {
+    document.querySelectorAll('.pick__chip').forEach(function (b) {
       b.setAttribute('aria-checked', 'false');
     });
 
-    scrollToSection('pick-section');
+    scrollToSection('pick');
   }
 
   window.resetPick = resetPick;
@@ -188,16 +166,14 @@
     var plant = PLANTS[selectedPlant];
     var target = plant.target;
 
-    // Заполнить поля формы
-    document.getElementById('field-plant').value = plant.name;
+    document.getElementById('field-plant-input').value = plant.name;
 
     var mixText = Object.keys(target).map(function (key) {
       return COMPONENTS[key] + ' — ' + target[key] + '%';
-    }).join('\n');
+    }).join(', ');
 
-    document.getElementById('field-mix').value = mixText;
+    document.getElementById('field-mix-input').value = mixText;
 
-    // Прокрутка к форме
     scrollToSection('form-section');
   }
 
@@ -205,7 +181,7 @@
 
   // ===== Интерактив «Собери грунт» =====
   function initSoilGame() {
-    var buttons = document.querySelectorAll('.soil-btn');
+    var buttons = document.querySelectorAll('.mix-btn');
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         addComponent(btn.dataset.component);
@@ -215,15 +191,11 @@
 
   function addComponent(component) {
     var total = getTotalPercent();
-
-    if (total >= 100) {
-      return; // Блокируем добавление
-    }
+    if (total >= 100) return;
 
     if (!soilComposition[component]) {
       soilComposition[component] = 0;
     }
-
     soilComposition[component] += 10;
     updateSoilUI();
   }
@@ -239,19 +211,17 @@
   function updateSoilUI() {
     var total = getTotalPercent();
 
-    // Обновить горшок
     var fill = document.getElementById('pot-fill');
     fill.style.height = total + '%';
 
-    // Обновить слои в горшке
     var layersEl = document.getElementById('pot-layers');
     layersEl.innerHTML = '';
 
     var colors = {
       peat: '#5c3d2e',
-      sand: '#e8d5a3',
+      sand: '#d4c5a0',
       humus: '#3e2723',
-      perlite: '#e0e0e0',
+      perlite: '#c8c8c8',
       clay: '#a0522d',
       bark: '#6d4c41'
     };
@@ -266,32 +236,31 @@
       }
     });
 
-    // Процент
     document.getElementById('pot-percent').textContent = total + '%';
 
-    // Список
+    // Таблица состава
     var listEl = document.getElementById('soil-list');
     listEl.innerHTML = '';
 
     var keys = Object.keys(soilComposition);
     if (keys.length === 0) {
-      var empty = document.createElement('li');
-      empty.className = 'soil-empty';
-      empty.textContent = 'Пока пусто — добавьте компоненты';
-      listEl.appendChild(empty);
+      var tr = document.createElement('tr');
+      tr.className = 'recipe-table__empty';
+      tr.innerHTML = '<td colspan="2">Пока пусто</td>';
+      listEl.appendChild(tr);
     } else {
       keys.forEach(function (key) {
-        var li = document.createElement('li');
-        li.innerHTML = '<span>' + COMPONENTS[key] + '</span><span>' + soilComposition[key] + '%</span>';
-        listEl.appendChild(li);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + COMPONENTS[key] + '</td><td>' + soilComposition[key] + '%</td>';
+        listEl.appendChild(tr);
       });
     }
 
-    // Скрыть предыдущий результат
-    document.getElementById('soil-result').classList.add('soil-game__result--hidden');
+    // Скрыть результат
+    document.getElementById('soil-result').classList.add('mixer__verdict--hidden');
 
-    // Блокировка кнопок если 100%
-    var buttons = document.querySelectorAll('.soil-btn');
+    // Блокировка кнопок
+    var buttons = document.querySelectorAll('.mix-btn');
     buttons.forEach(function (btn) {
       btn.disabled = (total >= 100);
     });
@@ -301,20 +270,16 @@
     var total = getTotalPercent();
 
     if (total === 0) {
-      showSoilResult('bad', 'Горшок пуст!', 'Добавьте хотя бы один компонент.');
+      showSoilResult('bad', 'Горшок пуст', 'Добавьте хотя бы один компонент.');
       return;
     }
 
-    // Сравнить с ближайшим растением
-    var bestMatch = null;
     var bestDeviation = Infinity;
     var bestPlantKey = null;
 
     Object.keys(PLANTS).forEach(function (key) {
       var target = PLANTS[key].target;
       var deviation = 0;
-
-      // Все компоненты из целевого состава
       var allKeys = new Set(Object.keys(target).concat(Object.keys(soilComposition)));
 
       allKeys.forEach(function (comp) {
@@ -325,7 +290,6 @@
 
       if (deviation < bestDeviation) {
         bestDeviation = deviation;
-        bestMatch = target;
         bestPlantKey = key;
       }
     });
@@ -334,18 +298,18 @@
 
     if (bestDeviation <= 20) {
       showSoilResult('good',
-        '✅ Подходит!',
-        'Ваш состав близок к идеальному грунту для «' + plantName + '». Отклонение минимальное — растения будут чувствовать себя отлично!'
+        'Подходит',
+        'Ваш состав близок к идеальному грунту для ' + plantName + '. Отклонение минимальное.'
       );
     } else if (bestDeviation <= 50) {
       showSoilResult('partial',
-        '🔶 Частично подходит',
-        'Состав частично соответствует грунту для «' + plantName + '». Рекомендуем скорректи proportions для лучшего результата.'
+        'Частично подходит',
+        'Состав частично соответствует грунту для ' + plantName + '. Скорректируйте пропорции.'
       );
     } else {
       showSoilResult('bad',
-        '❌ Не подходит',
-        'Состав значительно отличается от рекомендованного. Ближайший вариант — «' + plantName + '». Попробуйте пересобрать грунт.'
+        'Не подходит',
+        'Состав значительно отличается от рекомендованного. Ближайший вариант — ' + plantName + '.'
       );
     }
   }
@@ -354,15 +318,14 @@
 
   function showSoilResult(type, title, text) {
     var resultEl = document.getElementById('soil-result');
-    resultEl.className = 'soil-game__result soil-game__result--' + type;
+    resultEl.className = 'mixer__verdict mixer__verdict--' + type;
     resultEl.innerHTML = '<h4>' + title + '</h4><p>' + text + '</p>';
-    resultEl.classList.remove('soil-game__result--hidden');
   }
 
   function resetSoilGame() {
     soilComposition = {};
     updateSoilUI();
-    document.getElementById('soil-result').classList.add('soil-game__result--hidden');
+    document.getElementById('soil-result').classList.add('mixer__verdict--hidden');
   }
 
   window.resetSoilGame = resetSoilGame;
@@ -375,17 +338,12 @@
       handleSubmit();
     });
 
-    // Живая валидация при потере фокуса
-    document.getElementById('field-name').addEventListener('blur', function () {
-      validateName();
-    });
-    document.getElementById('field-contact').addEventListener('blur', function () {
-      validateContact();
-    });
+    document.getElementById('field-name-input').addEventListener('blur', validateName);
+    document.getElementById('field-contact-input').addEventListener('blur', validateContact);
   }
 
   function validateName() {
-    var input = document.getElementById('field-name');
+    var input = document.getElementById('field-name-input');
     var error = document.getElementById('error-name');
     var value = input.value.trim();
 
@@ -394,16 +352,15 @@
       return false;
     }
     if (value.length < 2) {
-      showError(input, error, 'Имя должно содержать минимум 2 символа');
+      showError(input, error, 'Минимум 2 символа');
       return false;
     }
-
     clearError(input, error);
     return true;
   }
 
   function validateContact() {
-    var input = document.getElementById('field-contact');
+    var input = document.getElementById('field-contact-input');
     var error = document.getElementById('error-contact');
     var value = input.value.trim();
 
@@ -412,36 +369,27 @@
       return false;
     }
 
-    // Проверка телефона: +7 или 8, далее 10-11 цифр
     var phoneClean = value.replace(/[\s\-\(\)]/g, '');
     var phoneRegex = /^(\+7|8)\d{10,11}$/;
-
-    // Проверка email
     var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (phoneRegex.test(phoneClean)) {
+    if (phoneRegex.test(phoneClean) || emailRegex.test(value)) {
       clearError(input, error);
       return true;
     }
 
-    if (emailRegex.test(value)) {
-      clearError(input, error);
-      return true;
-    }
-
-    showError(input, error, 'Введите телефон (+7/8 и 10-11 цифр) или корректный email');
+    showError(input, error, 'Телефон (+7/8, 10–11 цифр) или email');
     return false;
   }
 
   function validateConsent() {
-    var input = document.getElementById('field-consent');
+    var input = document.getElementById('field-consent-input');
     var error = document.getElementById('error-consent');
 
     if (!input.checked) {
-      error.textContent = 'Необходимо дать согласие';
+      error.textContent = 'Необходимо согласие';
       return false;
     }
-
     error.textContent = '';
     return true;
   }
@@ -458,27 +406,21 @@
 
   function handleSubmit() {
     var isValid = true;
-
     if (!validateName()) isValid = false;
     if (!validateContact()) isValid = false;
     if (!validateConsent()) isValid = false;
-
     if (!isValid) return;
 
-    // Собрать данные
     var requestData = {
-      name: document.getElementById('field-name').value.trim(),
-      contact: document.getElementById('field-contact').value.trim(),
-      plant: document.getElementById('field-plant').value,
-      mix: document.getElementById('field-mix').value,
+      name: document.getElementById('field-name-input').value.trim(),
+      contact: document.getElementById('field-contact-input').value.trim(),
+      plant: document.getElementById('field-plant-input').value,
+      mix: document.getElementById('field-mix-input').value,
       consent: true,
       timestamp: new Date().toISOString()
     };
 
-    // Сохранить в localStorage
     saveRequest(requestData);
-
-    // Показать подтверждение
     showSuccess();
   }
 
@@ -488,9 +430,7 @@
 
     try {
       var stored = localStorage.getItem(key);
-      if (stored) {
-        requests = JSON.parse(stored);
-      }
+      if (stored) requests = JSON.parse(stored);
     } catch (e) {
       requests = [];
     }
@@ -500,16 +440,14 @@
     try {
       localStorage.setItem(key, JSON.stringify(requests));
     } catch (e) {
-      console.warn('Не удалось сохранить в localStorage:', e);
+      console.warn('localStorage unavailable:', e);
     }
   }
 
   function showSuccess() {
-    // Скрыть форму и другие секции
     document.getElementById('form-section').style.display = 'none';
-    document.getElementById('success-section').classList.remove('success-section--hidden');
+    document.getElementById('success-section').classList.remove('done--hidden');
 
-    // Прокрутка к подтверждению
     setTimeout(function () {
       document.getElementById('success-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 100);
